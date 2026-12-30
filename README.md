@@ -161,7 +161,7 @@ RAG Reliability & Hallucination Detection System/
 │   ├── uploads/                                # Local uploads (gitignored)
 │   ├── vector_store/                           # Local FAISS index & metadata (gitignored)
 │   └── evaluation/
-│       └── benchmark_questions.json            # Benchmark template (18 items; placeholders)
+│       └── benchmark_questions.json          # Fictional sample handbook benchmark (20 items)
 └── tests/
     ├── __init__.py
     ├── test_config.py
@@ -182,7 +182,7 @@ RAG Reliability & Hallucination Detection System/
 ## 9. Local Installation
 
 ```powershell
-git clone [YOUR_GITHUB_REPO_URL]
+git clone https://github.com/BhavyaMori/AcademicDoc-AI.git
 cd "RAG Reliability & Hallucination Detection System"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -253,21 +253,34 @@ Optional overrides: `CHUNK_SIZE`, `CHUNK_OVERLAP`, `TOP_K`, `MAX_CONTEXT_CHARS`,
 
 ## 14. Sample Testing Questions (for the Fictional Handbook)
 
-These questions match the bundled fictional **`academicdoc_ai_sample_student_handbook.pdf`** (*Northstar Institute of Technology*):
+The benchmark uses the bundled fictional `academicdoc_ai_sample_student_handbook.pdf` from Northstar Institute of Technology.
 
-**Answerable (expected to retrieve & cite):**
-- *What is the minimum attendance requirement per course?* (Page 2 — 75%, calculated separately per course)
-- *Within how many calendar days must medical absence documents be submitted?* (Page 2 — seven calendar days after returning to classes)
-- *What is the deadline for reporting an end-semester exam timetable conflict?* (Page 2 — three working days of publication)
-- *What marks range corresponds to grade B and how many marks are needed to pass?* (Page 3 — 80–89 for B; 50 marks out of 100 to pass)
-- *What are the library opening hours?* (Page 3 — 8:00 a.m. to 8:00 p.m., Monday through Saturday during teaching weeks)
+**Answerable questions (12):**
+- What is the minimum attendance requirement per course?
+- Is attendance calculated separately for each course?
+- What happens if a student does not meet the attendance requirement?
+- Within how many calendar days must medical absence documents be submitted after returning to classes?
+- When are assessment details communicated to students?
+- What is the deadline for reporting an end-semester exam timetable conflict?
+- What marks range corresponds to Grade B?
+- What grade point is assigned to Grade B?
+- What is the minimum passing mark out of 100?
+- What is the deadline for requesting rechecking?
+- Does rechecking involve fresh evaluation?
+- What services does the Academic Support Centre provide?
+- What are the library opening hours?
 
-**Unanswerable (expected to abstain):**
-- *What are the hostel fees per semester?* (explicitly not covered — Page 3)
-- *What scholarship amount is offered to top-ranked students?* (explicitly not covered)
-- *What are the cafeteria meal prices?* (explicitly not covered)
+**Unanswerable questions (8):**
+- What CGPA is required for good academic standing?
+- What is the medical certificate deadline for a missed end-semester examination?
+- Must library dues be cleared before appearing for examinations?
+- What are the penalties for plagiarism?
+- What is the maximum credit limit per semester?
+- What are the hostel fees per semester?
+- What scholarship amount is offered to top-ranked students?
+- What are the cafeteria meal prices?
 
----
+> **Benchmark Scope:** The shipped `data/evaluation/benchmark_questions.json` contains 20 questions (12 answerable and 8 unanswerable) based on the fictional Northstar Institute sample handbook. This is a controlled demo benchmark, not a real-world university document accuracy benchmark.
 
 ## 15. Benchmark Evaluation
 
@@ -280,10 +293,9 @@ These questions match the bundled fictional **`academicdoc_ai_sample_student_han
 
 Results are written to non-overwriting timestamped files (`data/evaluation/benchmark_results_YYYYMMDD_HHMMSS.json`) with no API keys saved.
 
-> **Template Notice:** The shipped `data/evaluation/benchmark_questions.json` contains **18 placeholder template items** (12 answerable, 6 unanswerable). Do not interpret runs against placeholder `REPLACE_WITH_*.pdf` entries as real-world accuracy benchmarks.
-
----
-
+- **Benchmark dataset validation:** 20 questions (12 answerable and 8 unanswerable), validated against the bundled fictional sample handbook.
+- **Live benchmark performance:** Not yet measured. Automated test results do not represent live Gemini benchmark performance.
+--
 ## 16. Testing Results
 
 Clearly separating test categories:
@@ -302,7 +314,7 @@ Clearly separating test categories:
 
 ## 17. Limitations
 
-- **Not production-grade hallucination prevention:** Similarity scores do not prove logical entailment; heuristic numeric checks verify token presence, not contextual binding.
+- **Expand the benchmark using verified Q&A pairs from additional academic handbooks and record baseline evaluation metrics.
 - **No OCR support:** Image-only/scanned PDFs trigger warnings rather than extracted text.
 - **Ephemeral cloud storage:** Streamlit Community Cloud does not guarantee durable local disk across restarts; session mode resets per browser session.
 - **Memory footprint:** PyTorch + Sentence Transformers can approach Streamlit Community Cloud's ~2.7 GB RAM ceiling under heavy concurrent traffic (mitigated by sharing one stateless cached model instance).
