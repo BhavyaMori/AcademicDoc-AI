@@ -268,15 +268,11 @@ Open this URL in your browser.
 The application may abstain when retrieved evidence is insufficient. Gemini API availability and rate limits can affect live generation and benchmark execution.
 
 > Do not upload confidential or private university documents to a public deployment.
-## 11. Running Locally
 
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py
-```
 
 ---
 
-## 12. Deploying on Streamlit Community Cloud
+## 11. Deploying on Streamlit Community Cloud
 
 1. Push this repository (without `.env`, `.streamlit/secrets.toml`, `data/uploads/*`, or `data/vector_store/*`) to GitHub.
 2. Go to [share.streamlit.io](https://share.streamlit.io/) and click **Create app**.
@@ -297,7 +293,7 @@ The application may abstain when retrieved evidence is insufficient. Gemini API 
 
 ---
 
-## 13. How to Use
+## 12. How to Use
 
 1. **Quick Demo:** Click **Load Sample Handbook (Fictional)** in the sidebar, *or* upload one or more academic PDFs (max 20 MB each) and click **Index Documents**.
 2. **Ask a Question:** Enter an academic policy question in the main form and click **Ask Question**.
@@ -307,7 +303,7 @@ The application may abstain when retrieved evidence is insufficient. Gemini API 
 
 ---
 
-## 14. Sample Testing Questions (for the Fictional Handbook)
+## 13. Sample Testing Questions (for the Fictional Handbook)
 
 The benchmark uses the bundled fictional `academicdoc_ai_sample_student_handbook.pdf` from Northstar Institute of Technology.
 
@@ -338,7 +334,7 @@ The benchmark uses the bundled fictional `academicdoc_ai_sample_student_handbook
 
 > **Benchmark Scope:** The shipped `data/evaluation/benchmark_questions.json` contains 20 questions (12 answerable and 8 unanswerable) based on the fictional Northstar Institute sample handbook. This is a controlled demo benchmark, not a real-world university document accuracy benchmark.
 
-## 15. Benchmark Evaluation
+## 14. Benchmark Evaluation
 
 `src/benchmark.py` executes structured JSON datasets against `AcademicDocPipeline.ask_question()` and calculates:
 - Retrieval hit rate (`(document, page)` match in retrieved chunks)
@@ -353,7 +349,7 @@ Results are written to non-overwriting timestamped files (`data/evaluation/bench
 
 ---
 
-## 16. Testing Results
+## 15. Testing Results
 
 Clearly separating test categories:
 
@@ -364,12 +360,13 @@ Clearly separating test categories:
   - Covers config/secrets/validation, schemas, PDF extraction & clause heading cleanup, text chunking, embeddings, FAISS persistence, retriever thresholding, Gemini citation filtering & error handling, reliability evaluator, pipeline orchestration & save-failure rollback, session isolation, upload size limit, and benchmark runner/persistence.
 - **Manual local verification:** End-to-end PDF upload/indexing, Sentence Transformers embeddings, FAISS retrieval, live `gemini-3.5-flash-lite` generation, citations, abstention, and reliability display were manually tested locally.
 - **Real-world benchmark scores:** **Not yet published** (the bundled benchmark verifies the fictional 3-page handbook; real multi-handbook university benchmark evaluation has not been recorded).
+> **API Availability:** Benchmark results can be affected by Gemini API rate limits, temporary service unavailability, and free-tier quotas. API errors should be distinguished from actual retrieval or answer-quality failures.
 
 > **Windows pytest note:** Use `--capture=sys` (or `-s`) to avoid intermittent `0xc0000008` DLL handle errors from `faiss-cpu 1.16.1` during fd-capture collection on Python 3.14 Windows.
 
 ---
 
-## 17. Limitations
+## 16. Limitations
 
 - Expand the benchmark using verified Q&A pairs from additional academic handbooks and record baseline evaluation metrics.
 - **No OCR support:** Image-only/scanned PDFs trigger warnings rather than extracted text.
@@ -382,7 +379,7 @@ Clearly separating test categories:
 
 ---
 
-## 18. Future Improvements
+## 17. Future Improvements
 
 - Replace placeholder benchmark items with verified real-handbook Q&A pairs and record baseline evaluation metrics.
 - Add per-document removal & index rebuild controls in the sidebar.
