@@ -1,0 +1,47 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Uploaded academic PDFs (keep folder structure)
+data/uploads/*
+!data/uploads/.gitkeep
+
+# FAISS vector store artifacts (keep folder structure)
+data/vector_store/*
+!data/vector_store/.gitkeep
+*.index
+*.faiss
+
+# Local evaluation outputs (keep folder structure)
+data/evaluation/outputs/
+data/evaluation/results/
+data/evaluation/*_output*.json
+data/evaluation/*_results*.json
+
+# Temporary & OS files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+.DS_Store
+Thumbs.db

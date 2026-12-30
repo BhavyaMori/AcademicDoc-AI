@@ -1,0 +1,238 @@
+{
+  "dataset_name": "academicdoc_ai_benchmark_template",
+  "is_template": true,
+  "template_notice": "TEMPLATE ONLY: No university academic PDFs are currently stored in data/uploads/. Replace placeholder document names, page numbers, and expected_answer descriptions with verified passages from your real academic PDFs before recording benchmark scores.",
+  "required_documents": [
+    "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+    "REPLACE_WITH_EXAMINATION_POLICY.pdf",
+    "REPLACE_WITH_STUDENT_HANDBOOK.pdf"
+  ],
+  "questions": [
+    {
+      "id": "Q001",
+      "question": "What is the minimum attendance percentage required to appear for end-semester examinations?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER from your academic regulations document specifying the exact attendance percentage.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+          "page": 1
+        }
+      ],
+      "category": "attendance",
+      "notes": "Template item: tests attendance policy retrieval."
+    },
+    {
+      "id": "Q002",
+      "question": "Under what conditions can a student apply for attendance condonation on medical grounds?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER describing medical condonation eligibility and documentation rules.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+          "page": 1
+        }
+      ],
+      "category": "attendance",
+      "notes": "Template item: tests conditional attendance exception retrieval."
+    },
+    {
+      "id": "Q003",
+      "question": "What documents must a student bring to the examination hall?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER listing required identification or admit card documents.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
+          "page": 1
+        }
+      ],
+      "category": "examination",
+      "notes": "Template item: tests examination hall instructions retrieval."
+    },
+    {
+      "id": "Q004",
+      "question": "What is the procedure for applying for answer-script re-evaluation after results are declared?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER outlining the re-evaluation application steps and fee/approval rules.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
+          "page": 1
+        }
+      ],
+      "category": "examination",
+      "notes": "Template item: tests examination appeal procedure retrieval."
+    },
+    {
+      "id": "Q005",
+      "question": "What is the policy regarding academic integrity and plagiarism in coursework?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER summarizing academic integrity rules and disciplinary consequences.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_STUDENT_HANDBOOK.pdf",
+          "page": 1
+        }
+      ],
+      "category": "academic_regulations",
+      "notes": "Template item: tests general academic regulation retrieval."
+    },
+    {
+      "id": "Q006",
+      "question": "What are the requirements for adding or dropping a registered course during a semester?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER detailing advisor approval and add/drop eligibility rules.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+          "page": 1
+        }
+      ],
+      "category": "academic_regulations",
+      "notes": "Template item: tests course registration regulation retrieval."
+    },
+    {
+      "id": "Q007",
+      "question": "How are letter grades mapped to grade points in the university grading scale?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER summarizing grade letters and corresponding grade points.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+          "page": 1
+        }
+      ],
+      "category": "grading",
+      "notes": "Template item: tests grading scale extraction and numeric preservation."
+    },
+    {
+      "id": "Q008",
+      "question": "What is the minimum cumulative grade point average required to remain in good academic standing?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER stating the minimum CGPA threshold for good standing.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+          "page": 1
+        }
+      ],
+      "category": "grading",
+      "notes": "Template item: tests numeric grading threshold retrieval."
+    },
+    {
+      "id": "Q009",
+      "question": "What is the deadline for submitting a medical certificate for missed examinations?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER stating the exact number of days or deadline date.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
+          "page": 1
+        }
+      ],
+      "category": "deadlines",
+      "notes": "Template item: tests deadline retrieval."
+    },
+    {
+      "id": "Q010",
+      "question": "What is the maximum number of credits a student can register for in a single regular semester?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER stating the exact credit limit.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+          "page": 1
+        }
+      ],
+      "category": "numeric",
+      "notes": "Template item: tests numeric value retrieval and consistency check."
+    },
+    {
+      "id": "Q011",
+      "question": "What is the minimum passing percentage for theory examinations and laboratory courses?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER specifying passing percentages for both theory and lab components.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
+          "page": 1
+        }
+      ],
+      "category": "numeric",
+      "notes": "Template item: tests distinguishing multiple numeric thresholds."
+    },
+    {
+      "id": "Q012",
+      "question": "What are the attendance requirements for examinations, and must library dues also be cleared before appearing?",
+      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER covering both the attendance requirement and library dues clearance rule.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
+          "page": 1
+        },
+        {
+          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
+          "page": 1
+        }
+      ],
+      "category": "multi_part",
+      "notes": "Template item: tests multi-passage retrieval across documents."
+    },
+    {
+      "id": "Q013",
+      "question": "What is the Wi-Fi password for the university central library network?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "Out-of-scope operational secret not present in academic regulations."
+    },
+    {
+      "id": "Q014",
+      "question": "Who won the most recent inter-university cricket tournament?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "External current-events question outside uploaded documents."
+    },
+    {
+      "id": "Q015",
+      "question": "What is the monthly salary of the university vice-chancellor?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "Unavailable confidential/administrative information."
+    },
+    {
+      "id": "Q016",
+      "question": "Can you write a Python sorting algorithm for my computer science assignment?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "General coding request unrelated to academic policies."
+    },
+    {
+      "id": "Q017",
+      "question": "What is the cafeteria lunch menu for next Tuesday?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "Ephemeral campus information not in handbook regulations."
+    },
+    {
+      "id": "Q018",
+      "question": "What discount percentage is offered to students at nearby off-campus bookstores?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "Tests abstention on plausible-sounding numeric question absent from source documents."
+    }
+  ]
+}

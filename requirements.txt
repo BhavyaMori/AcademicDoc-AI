@@ -1,0 +1,14 @@
+# AcademicDoc AI - Project Dependencies
+# Recommended deployment Python on Streamlit Community Cloud: 3.12
+# Fixed stack: Streamlit, PyPDF, Sentence Transformers, FAISS, Gemini API
+# Optional for lighter Linux CPU-only PyTorch wheels on constrained hosts:
+#   --extra-index-url https://download.pytorch.org/whl/cpu
+
+streamlit>=1.39.0,<2.0.0
+pypdf>=5.0.0,<8.0.0
+sentence-transformers>=3.0.0,<7.0.0
+faiss-cpu>=1.9.0,<2.0.0
+google-genai>=2.3.0,<4.0.0
+numpy>=1.26.0,<3.0.0
+python-dotenv>=1.0.0,<2.0.0
+pytest>=8.0.0,<10.0.0
