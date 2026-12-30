@@ -2,7 +2,7 @@
 
 A modular Retrieval-Augmented Generation (RAG) web application for answering questions from university academic PDF documents—such as academic regulations, examination policies, attendance rules, and student handbooks—with **strict source grounding, retrieval-based abstention, verifiable page citations, and transparent reliability evaluation**.
 
-<<<<<<< HEAD
+
 - **GitHub Repository:** `https://github.com/BhavyaMori/AcademicDoc-AI.git`
 - **Live Demo (Streamlit Community Cloud):** `https://academicdoc-ai-qwqinnucju66gjspv7sh7x.streamlit.app/`
 
@@ -162,7 +162,7 @@ RAG Reliability & Hallucination Detection System/
 │   ├── uploads/                                # Local uploads (gitignored)
 │   ├── vector_store/                           # Local FAISS index & metadata (gitignored)
 │   └── evaluation/
-│       └── benchmark_questions.json            # Benchmark template (18 items; placeholders)
+│       └── benchmark_questions.json           # Fictional handbook benchmark (20 questions)
 └── tests/
     ├── __init__.py
     ├── test_config.py
@@ -180,39 +180,94 @@ RAG Reliability & Hallucination Detection System/
 
 ---
 
-## 9. Local Installation
+## 9. Local Setup and Installation
+
+### Prerequisites
+
+- Python 3.12 recommended.
+- Git.
+- A Gemini API key from [Google AI Studio](https://aistudio.google.com/).
+
+### Step 1: Clone the Repository
+
+Open PowerShell or the VS Code terminal:
 
 ```powershell
-git clone [YOUR_GITHUB_REPO_URL]
-cd "RAG Reliability & Hallucination Detection System"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+git clone https://github.com/BhavyaMori/AcademicDoc-AI.git
+cd AcademicDoc-AI
 ```
 
----
+### Step 2: Create a Virtual Environment
 
-## 10. Environment Configuration
+```powershell
+python -m venv .venv
+```
 
-Copy the template and add your real API key locally (never commit `.env` or `.streamlit/secrets.toml`):
+Activate it:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### Step 3: Install Dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### Step 4: Configure the Gemini API Key
+
+Create a local environment file:
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Supported variables (read from OS environment / `.env` first, with fallback to `st.secrets` on Streamlit Community Cloud):
+Open `.env` and add your Gemini API key:
 
-| Variable | Default | Purpose |
-|---|---|---|
-| `GEMINI_API_KEY` | *(empty)* | Required only for answer generation; startup and PDF indexing work without it. |
-| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model ID used by `GeminiAnswerGenerator`. |
-| `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Sentence Transformers model ID. |
-| `STORAGE_MODE` | `local` locally / `session` on Cloud | `local` persists under `data/`; `session` isolates each browser session in a temp directory. |
+```env
+GEMINI_API_KEY=your_actual_gemini_api_key
+GEMINI_MODEL=gemini-3.5-flash-lite
+```
 
-Optional overrides: `CHUNK_SIZE`, `CHUNK_OVERLAP`, `TOP_K`, `MAX_CONTEXT_CHARS`, `MIN_SIMILARITY_THRESHOLD`, `GROUNDING_SENTENCE_THRESHOLD`, `LOW_RISK_THRESHOLD`, `MEDIUM_RISK_THRESHOLD`, `MAX_UPLOAD_SIZE_MB`.
+Keep your API key private. Never commit `.env` to GitHub.
+
+### Step 5: Run Automated Tests (Optional)
+
+```powershell
+python -m pytest -v --capture=sys
+```
+
+### Step 6: Start the Application
+
+```powershell
+python -m streamlit run app.py
+```
+
+Streamlit will start the application and display a local URL, usually:
+
+```text
+http://localhost:8501
+```
+
+Open this URL in your browser.
 
 ---
 
+## 10. Using the Application
+
+1. Open the application in your browser.
+2. Select **Load Sample Handbook (Fictional)** in the sidebar to load the bundled Northstar Institute handbook, or upload your own academic PDF documents.
+3. If uploading documents, select **Index Documents** to extract, chunk, embed and index their content.
+4. Enter an academic question in the question input area.
+5. Click **Ask Question** to retrieve relevant passages and generate a grounded response.
+6. Review the answer, supporting document names, page citations and reliability metrics.
+7. Open the evaluation section and run the benchmark to evaluate answerable and unanswerable questions.
+
+The application may abstain when retrieved evidence is insufficient. Gemini API availability and rate limits can affect live generation and benchmark execution.
+
+> Do not upload confidential or private university documents to a public deployment.
 ## 11. Running Locally
 
 ```powershell
@@ -269,7 +324,7 @@ The benchmark uses the bundled fictional `academicdoc_ai_sample_student_handbook
 - What is the deadline for requesting rechecking?
 - Does rechecking involve fresh evaluation?
 - What services does the Academic Support Centre provide?
-- What are the library opening hours?
+
 
 **Unanswerable questions (8):**
 - What CGPA is required for good academic standing?
@@ -294,7 +349,7 @@ The benchmark uses the bundled fictional `academicdoc_ai_sample_student_handbook
 
 Results are written to non-overwriting timestamped files (`data/evaluation/benchmark_results_YYYYMMDD_HHMMSS.json`) with no API keys saved.
 
-> **Template Notice:** The shipped `data/evaluation/benchmark_questions.json` contains **18 placeholder template items** (12 answerable, 6 unanswerable). Do not interpret runs against placeholder `REPLACE_WITH_*.pdf` entries as real-world accuracy benchmarks.
+
 
 ---
 
@@ -316,7 +371,7 @@ Clearly separating test categories:
 
 ## 17. Limitations
 
-- **Expand the benchmark using verified Q&A pairs from additional academic handbooks and record baseline evaluation metrics.
+- Expand the benchmark using verified Q&A pairs from additional academic handbooks and record baseline evaluation metrics.
 - **No OCR support:** Image-only/scanned PDFs trigger warnings rather than extracted text.
 - **Ephemeral cloud storage:** Streamlit Community Cloud does not guarantee durable local disk across restarts; session mode resets per browser session.
 - **Memory footprint:** PyTorch + Sentence Transformers can approach Streamlit Community Cloud's ~2.7 GB RAM ceiling under heavy concurrent traffic (mitigated by sharing one stateless cached model instance).
