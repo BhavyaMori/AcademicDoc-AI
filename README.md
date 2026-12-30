@@ -386,3 +386,18 @@ Clearly separating test categories:
 - Store `embedding_model` inside `chunk_metadata.json` to catch model mismatches on reload.
 - Optional OCR pipeline for scanned academic PDFs.
 - Semantic entailment / NLI verification layer beyond cosine similarity heuristics.
+
+
+## Screenshots
+
+### Application Interface
+![Application Interface](screenshots/app-interface.png)
+
+### Grounded Answer with Source Citations
+![Grounded Answer](screenshots/grounded-answer.png)
+
+### Reliability Metrics
+![Reliability Metrics](screenshots/reliability-metrics.png)
+
+### Benchmark Evaluation
+![Benchmark Results](screenshots/benchmark-results.png)
