@@ -1,238 +1,251 @@
 {
-  "dataset_name": "academicdoc_ai_benchmark_template",
-  "is_template": true,
-  "template_notice": "TEMPLATE ONLY: No university academic PDFs are currently stored in data/uploads/. Replace placeholder document names, page numbers, and expected_answer descriptions with verified passages from your real academic PDFs before recording benchmark scores.",
+  "dataset_name": "northstar_fictional_handbook_benchmark",
+  "is_template": false,
+  "is_fictional_sample": true,
+  "dataset_note": "Verified against the bundled fictional Northstar Institute of Technology Sample Student Academic Handbook (3 pages). Every answerable question is single-part and explicitly supported by the cited page. No real university policies are represented.",
   "required_documents": [
-    "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-    "REPLACE_WITH_EXAMINATION_POLICY.pdf",
-    "REPLACE_WITH_STUDENT_HANDBOOK.pdf"
+    "academicdoc_ai_sample_student_handbook.pdf"
   ],
   "questions": [
     {
       "id": "Q001",
-      "question": "What is the minimum attendance percentage required to appear for end-semester examinations?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER from your academic regulations document specifying the exact attendance percentage.",
+      "question": "What is the minimum attendance requirement for each course?",
+      "expected_answer": "75 percent of the total scheduled sessions in that course.",
       "answerable": true,
       "expected_sources": [
         {
-          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-          "page": 1
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 2
         }
       ],
       "category": "attendance",
-      "notes": "Template item: tests attendance policy retrieval."
+      "notes": "Section 1 Attendance Policy: exact minimum attendance threshold."
     },
     {
       "id": "Q002",
-      "question": "Under what conditions can a student apply for attendance condonation on medical grounds?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER describing medical condonation eligibility and documentation rules.",
+      "question": "Can attendance in one course be used to compensate for attendance in another course?",
+      "expected_answer": "No. Attendance is calculated separately for every course and cannot be used to compensate for attendance in another course.",
       "answerable": true,
       "expected_sources": [
         {
-          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-          "page": 1
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 2
         }
       ],
       "category": "attendance",
-      "notes": "Template item: tests conditional attendance exception retrieval."
+      "notes": "Section 1 Attendance Policy: per-course attendance calculation rule."
     },
     {
       "id": "Q003",
-      "question": "What documents must a student bring to the examination hall?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER listing required identification or admit card documents.",
+      "question": "What may happen if a student's attendance falls below 75 percent in a course?",
+      "expected_answer": "The student may be declared ineligible to appear for the end-semester examination in that course, and the department must notify the student before the examination form submission deadline.",
       "answerable": true,
       "expected_sources": [
         {
-          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
-          "page": 1
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 2
         }
       ],
-      "category": "examination",
-      "notes": "Template item: tests examination hall instructions retrieval."
+      "category": "attendance",
+      "notes": "Section 1.1 Attendance Shortage: consequence and department notice rule."
     },
     {
       "id": "Q004",
-      "question": "What is the procedure for applying for answer-script re-evaluation after results are declared?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER outlining the re-evaluation application steps and fee/approval rules.",
+      "question": "Within how many calendar days after returning to classes must supporting documents for a medical or exceptional absence be submitted to the Academic Office?",
+      "expected_answer": "Within seven calendar days after returning to classes. Submission does not automatically guarantee an attendance waiver; the Academic Committee reviews each request.",
       "answerable": true,
       "expected_sources": [
         {
-          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
-          "page": 1
-        }
-      ],
-      "category": "examination",
-      "notes": "Template item: tests examination appeal procedure retrieval."
-    },
-    {
-      "id": "Q005",
-      "question": "What is the policy regarding academic integrity and plagiarism in coursework?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER summarizing academic integrity rules and disciplinary consequences.",
-      "answerable": true,
-      "expected_sources": [
-        {
-          "document": "REPLACE_WITH_STUDENT_HANDBOOK.pdf",
-          "page": 1
-        }
-      ],
-      "category": "academic_regulations",
-      "notes": "Template item: tests general academic regulation retrieval."
-    },
-    {
-      "id": "Q006",
-      "question": "What are the requirements for adding or dropping a registered course during a semester?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER detailing advisor approval and add/drop eligibility rules.",
-      "answerable": true,
-      "expected_sources": [
-        {
-          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-          "page": 1
-        }
-      ],
-      "category": "academic_regulations",
-      "notes": "Template item: tests course registration regulation retrieval."
-    },
-    {
-      "id": "Q007",
-      "question": "How are letter grades mapped to grade points in the university grading scale?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER summarizing grade letters and corresponding grade points.",
-      "answerable": true,
-      "expected_sources": [
-        {
-          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-          "page": 1
-        }
-      ],
-      "category": "grading",
-      "notes": "Template item: tests grading scale extraction and numeric preservation."
-    },
-    {
-      "id": "Q008",
-      "question": "What is the minimum cumulative grade point average required to remain in good academic standing?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER stating the minimum CGPA threshold for good standing.",
-      "answerable": true,
-      "expected_sources": [
-        {
-          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-          "page": 1
-        }
-      ],
-      "category": "grading",
-      "notes": "Template item: tests numeric grading threshold retrieval."
-    },
-    {
-      "id": "Q009",
-      "question": "What is the deadline for submitting a medical certificate for missed examinations?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER stating the exact number of days or deadline date.",
-      "answerable": true,
-      "expected_sources": [
-        {
-          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
-          "page": 1
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 2
         }
       ],
       "category": "deadlines",
-      "notes": "Template item: tests deadline retrieval."
+      "notes": "Section 1.2 Medical or Exceptional Leave: corrected from prior missed-exam wording."
+    },
+    {
+      "id": "Q005",
+      "question": "When must a course instructor communicate the assessment components and their weightage?",
+      "expected_answer": "During the first two weeks of the semester.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "category": "examination",
+      "notes": "Section 2 Assessment and Examinations: instructor communication timeline."
+    },
+    {
+      "id": "Q006",
+      "question": "Within how many working days of publication must students report an end-semester examination timetable conflict to the Examination Office?",
+      "expected_answer": "Within three working days of publication of the official timetable.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 2
+        }
+      ],
+      "category": "deadlines",
+      "notes": "Section 2 Assessment and Examinations: timetable conflict deadline."
+    },
+    {
+      "id": "Q007",
+      "question": "What marks range and grade point correspond to letter grade B in the grading scale?",
+      "expected_answer": "Marks range 80-89 and grade point 9.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 3
+        }
+      ],
+      "category": "grading",
+      "notes": "Section 3 Grading and Results table lookup."
+    },
+    {
+      "id": "Q008",
+      "question": "What is the minimum mark out of 100 required to pass a course?",
+      "expected_answer": "At least 50 marks out of 100, subject to any additional practical or component-level passing requirements announced in the course outline.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 3
+        }
+      ],
+      "category": "numeric",
+      "notes": "Section 3 Grading and Results: exact course passing mark."
+    },
+    {
+      "id": "Q009",
+      "question": "Within how many calendar days from the date results are announced may students request a rechecking of marks?",
+      "expected_answer": "Within ten calendar days from the date results are announced.",
+      "answerable": true,
+      "expected_sources": [
+        {
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 3
+        }
+      ],
+      "category": "deadlines",
+      "notes": "Section 3.1 Rechecking of Results deadline."
     },
     {
       "id": "Q010",
-      "question": "What is the maximum number of credits a student can register for in a single regular semester?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER stating the exact credit limit.",
+      "question": "Does rechecking of marks ordinarily involve a fresh evaluation of the answer script?",
+      "expected_answer": "No. Rechecking verifies the totaling and recording of marks and does not ordinarily involve a fresh evaluation of the answer script.",
       "answerable": true,
       "expected_sources": [
         {
-          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-          "page": 1
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 3
         }
       ],
-      "category": "numeric",
-      "notes": "Template item: tests numeric value retrieval and consistency check."
+      "category": "examination",
+      "notes": "Section 3.1 Rechecking of Results scope distinction."
     },
     {
       "id": "Q011",
-      "question": "What is the minimum passing percentage for theory examinations and laboratory courses?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER specifying passing percentages for both theory and lab components.",
+      "question": "What services does the Academic Support Centre provide?",
+      "expected_answer": "Study-skills workshops, peer-learning sessions, and guidance on academic planning. Appointments may be requested through the Student Services Office.",
       "answerable": true,
       "expected_sources": [
         {
-          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
-          "page": 1
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 3
         }
       ],
-      "category": "numeric",
-      "notes": "Template item: tests distinguishing multiple numeric thresholds."
+      "category": "academic_regulations",
+      "notes": "Section 4 Academic Support."
     },
     {
       "id": "Q012",
-      "question": "What are the attendance requirements for examinations, and must library dues also be cleared before appearing?",
-      "expected_answer": "REPLACE_WITH_VERIFIED_ANSWER covering both the attendance requirement and library dues clearance rule.",
+      "question": "What are the library opening hours during teaching weeks?",
+      "expected_answer": "8:00 a.m. to 8:00 p.m., Monday through Saturday during teaching weeks. The library is closed on Sundays and institute-declared public holidays.",
       "answerable": true,
       "expected_sources": [
         {
-          "document": "REPLACE_WITH_ACADEMIC_REGULATIONS.pdf",
-          "page": 1
-        },
-        {
-          "document": "REPLACE_WITH_EXAMINATION_POLICY.pdf",
-          "page": 1
+          "document": "academicdoc_ai_sample_student_handbook.pdf",
+          "page": 3
         }
       ],
-      "category": "multi_part",
-      "notes": "Template item: tests multi-passage retrieval across documents."
+      "category": "library",
+      "notes": "Section 5 Library Access."
     },
     {
       "id": "Q013",
-      "question": "What is the Wi-Fi password for the university central library network?",
+      "question": "What is the minimum cumulative grade point average (CGPA) required to remain in good academic standing?",
       "expected_answer": "",
       "answerable": false,
       "expected_sources": [],
       "category": "unanswerable",
-      "notes": "Out-of-scope operational secret not present in academic regulations."
+      "notes": "Not covered in the sample handbook (previously misclassified as answerable Q008)."
     },
     {
       "id": "Q014",
-      "question": "Who won the most recent inter-university cricket tournament?",
+      "question": "What is the deadline for submitting a medical certificate for missed end-semester examinations?",
       "expected_answer": "",
       "answerable": false,
       "expected_sources": [],
       "category": "unanswerable",
-      "notes": "External current-events question outside uploaded documents."
+      "notes": "Not covered: Section 1.2 addresses medical/exceptional absence after returning to classes, not missed examinations (previously Q009)."
     },
     {
       "id": "Q015",
-      "question": "What is the monthly salary of the university vice-chancellor?",
+      "question": "Must library dues be cleared before appearing for end-semester examinations?",
       "expected_answer": "",
       "answerable": false,
       "expected_sources": [],
       "category": "unanswerable",
-      "notes": "Unavailable confidential/administrative information."
+      "notes": "Split from prior multi-part Q012. Section 5 mentions ID cards for borrowing books, not library dues clearance for exams."
     },
     {
       "id": "Q016",
-      "question": "Can you write a Python sorting algorithm for my computer science assignment?",
+      "question": "What is the policy regarding plagiarism and academic integrity penalties?",
       "expected_answer": "",
       "answerable": false,
       "expected_sources": [],
       "category": "unanswerable",
-      "notes": "General coding request unrelated to academic policies."
+      "notes": "Not covered in the sample handbook."
     },
     {
       "id": "Q017",
-      "question": "What is the cafeteria lunch menu for next Tuesday?",
+      "question": "What is the maximum number of credits a student can register for in a regular semester?",
       "expected_answer": "",
       "answerable": false,
       "expected_sources": [],
       "category": "unanswerable",
-      "notes": "Ephemeral campus information not in handbook regulations."
+      "notes": "Not covered in the sample handbook."
     },
     {
       "id": "Q018",
-      "question": "What discount percentage is offered to students at nearby off-campus bookstores?",
+      "question": "What are the hostel fees per semester?",
       "expected_answer": "",
       "answerable": false,
       "expected_sources": [],
       "category": "unanswerable",
-      "notes": "Tests abstention on plausible-sounding numeric question absent from source documents."
+      "notes": "Explicitly listed in Section 6: Information Not Covered."
+    },
+    {
+      "id": "Q019",
+      "question": "What scholarship amount is offered to top-ranked students?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "Explicitly listed in Section 6: Information Not Covered."
+    },
+    {
+      "id": "Q020",
+      "question": "What are the cafeteria meal prices?",
+      "expected_answer": "",
+      "answerable": false,
+      "expected_sources": [],
+      "category": "unanswerable",
+      "notes": "Explicitly listed in Section 6: Information Not Covered."
     }
   ]
 }

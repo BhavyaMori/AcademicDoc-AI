@@ -2,8 +2,9 @@
 
 A modular Retrieval-Augmented Generation (RAG) web application for answering questions from university academic PDF documents—such as academic regulations, examination policies, attendance rules, and student handbooks—with **strict source grounding, retrieval-based abstention, verifiable page citations, and transparent reliability evaluation**.
 
+<<<<<<< HEAD
 - **GitHub Repository:** `https://github.com/BhavyaMori/AcademicDoc-AI.git`
-- **Live Demo (Streamlit Community Cloud):** `https://academicdoc-ai-qwqinnucju66gjspv7sh7x.streamlit.app/`
+- **Live Demo (Streamlit Community Cloud):** `[YOUR_STREAMLIT_APP_URL]`
 
 ---
 
@@ -161,7 +162,7 @@ RAG Reliability & Hallucination Detection System/
 │   ├── uploads/                                # Local uploads (gitignored)
 │   ├── vector_store/                           # Local FAISS index & metadata (gitignored)
 │   └── evaluation/
-│       └── benchmark_questions.json          # Fictional sample handbook benchmark (20 items)
+│       └── benchmark_questions.json            # Benchmark template (18 items; placeholders)
 └── tests/
     ├── __init__.py
     ├── test_config.py
@@ -182,7 +183,7 @@ RAG Reliability & Hallucination Detection System/
 ## 9. Local Installation
 
 ```powershell
-git clone https://github.com/BhavyaMori/AcademicDoc-AI.git
+git clone [YOUR_GITHUB_REPO_URL]
 cd "RAG Reliability & Hallucination Detection System"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -293,9 +294,10 @@ The benchmark uses the bundled fictional `academicdoc_ai_sample_student_handbook
 
 Results are written to non-overwriting timestamped files (`data/evaluation/benchmark_results_YYYYMMDD_HHMMSS.json`) with no API keys saved.
 
-- **Benchmark dataset validation:** 20 questions (12 answerable and 8 unanswerable), validated against the bundled fictional sample handbook.
-- **Live benchmark performance:** Not yet measured. Automated test results do not represent live Gemini benchmark performance.
---
+> **Template Notice:** The shipped `data/evaluation/benchmark_questions.json` contains **18 placeholder template items** (12 answerable, 6 unanswerable). Do not interpret runs against placeholder `REPLACE_WITH_*.pdf` entries as real-world accuracy benchmarks.
+
+---
+
 ## 16. Testing Results
 
 Clearly separating test categories:
@@ -306,7 +308,7 @@ Clearly separating test categories:
   ```
   - Covers config/secrets/validation, schemas, PDF extraction & clause heading cleanup, text chunking, embeddings, FAISS persistence, retriever thresholding, Gemini citation filtering & error handling, reliability evaluator, pipeline orchestration & save-failure rollback, session isolation, upload size limit, and benchmark runner/persistence.
 - **Manual local verification:** End-to-end PDF upload/indexing, Sentence Transformers embeddings, FAISS retrieval, live `gemini-3.5-flash-lite` generation, citations, abstention, and reliability display were manually tested locally.
-- **Real-world benchmark scores:** **Not yet published** (placeholder template only; real multi-handbook university benchmark evaluation has not been recorded).
+- **Real-world benchmark scores:** **Not yet published** (the bundled benchmark verifies the fictional 3-page handbook; real multi-handbook university benchmark evaluation has not been recorded).
 
 > **Windows pytest note:** Use `--capture=sys` (or `-s`) to avoid intermittent `0xc0000008` DLL handle errors from `faiss-cpu 1.16.1` during fd-capture collection on Python 3.14 Windows.
 
@@ -319,6 +321,7 @@ Clearly separating test categories:
 - **Ephemeral cloud storage:** Streamlit Community Cloud does not guarantee durable local disk across restarts; session mode resets per browser session.
 - **Memory footprint:** PyTorch + Sentence Transformers can approach Streamlit Community Cloud's ~2.7 GB RAM ceiling under heavy concurrent traffic (mitigated by sharing one stateless cached model instance).
 - **No per-document deletion UI:** Removing one document requires resetting/rebuilding the `IndexFlatIP` store.
+- **Fictional-handbook benchmark scope:** `data/evaluation/benchmark_questions.json` targets the bundled 3-page fictional handbook; real multi-document university benchmark evaluation has not yet been performed.
 - **No authentication / accounts:** Intended as a public portfolio demo; do not upload confidential files.
 - **Spelled-out numbers:** Written-out values (e.g., `"seven calendar days"`) are not normalized against digits (e.g., `"7"`).
 

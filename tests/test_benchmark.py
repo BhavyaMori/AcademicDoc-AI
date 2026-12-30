@@ -349,15 +349,28 @@ def test_empty_and_single_class_benchmark_edge_cases(tmp_path: Path) -> None:
     assert ans_artifact.result.retrieval_hit_rate == 1.0
 
 
-def test_shipped_benchmark_template_is_valid_json_with_required_coverage() -> None:
+def test_shipped_benchmark_dataset_is_valid_json_and_matches_sample_handbook() -> None:
     dataset_path = Path("data") / "evaluation" / "benchmark_questions.json"
     questions = load_benchmark_dataset(dataset_path)
 
-    assert 15 <= len(questions) <= 20
+    assert len(questions) == 20
     answerable = [q for q in questions if q.answerable]
     unanswerable = [q for q in questions if not q.answerable]
-    assert 10 <= len(answerable) <= 12
-    assert 5 <= len(unanswerable) <= 8
+    assert len(answerable) == 12
+    assert len(unanswerable) == 8
+
+    # Confirm all answerable items reference the real bundled fictional sample handbook.
+    assert all(
+        q.expected_sources
+        and all(
+            src.document == "academicdoc_ai_sample_student_handbook.pdf"
+            and src.page in (2, 3)
+            for src in q.expected_sources
+        )
+        for q in answerable
+    )
+    assert all("REPLACE_WITH_" not in q.expected_answer for q in questions)
+    assert all(not q.expected_sources for q in unanswerable)
 
     categories = {q.category for q in questions}
     assert {
@@ -367,6 +380,6 @@ def test_shipped_benchmark_template_is_valid_json_with_required_coverage() -> No
         "grading",
         "deadlines",
         "numeric",
-        "multi_part",
+        "library",
         "unanswerable",
     }.issubset(categories)
