@@ -4,7 +4,7 @@ A modular Retrieval-Augmented Generation (RAG) web application for answering que
 
 <<<<<<< HEAD
 - **GitHub Repository:** `https://github.com/BhavyaMori/AcademicDoc-AI.git`
-- **Live Demo (Streamlit Community Cloud):** `[YOUR_STREAMLIT_APP_URL]`
+- **Live Demo (Streamlit Community Cloud):** `https://academicdoc-ai-qwqinnucju66gjspv7sh7x.streamlit.app/`
 
 ---
 
